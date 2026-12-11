@@ -14,6 +14,6 @@ Let say Target want to communicate with Router.
 4. Target recieve ARP Reply and update its arp cache to map Router's ip to Router's mac address.
 
 ## How attack work?
-![ARP Spoofing](./images/arps poofing.jpg)
+![ARP Spoofing](./images/arp_spoofing.jpg)
 What happend if attacker also send an ARP Reply to tells Router that Target is at (attacker's mac address) and tells Target that Router is at (attacker's mac address). In arp cache Target will save attacker's mac address belong to Router's ip address. In the same way, Router will save attacker's mac address belong to Target's ip address.
 After this, whenever Router and Target talk to each other, Every packet will pass attacker first. This is Man In The Middle attack.
