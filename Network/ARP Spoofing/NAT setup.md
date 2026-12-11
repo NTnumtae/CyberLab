@@ -49,7 +49,8 @@ After target visit google.com and filter dns in wireshark, we'll see the query p
 Because of encryption if attacker can't decrypt the packet, they could see only the website the target visit via dns not any credential. But what happen if the communication was not encrypted at all.
 Let's target make a request to google.com again but now with http protocol which is not encrypted and send the credential username and password.
 Noted that I can't find any website to try sending packet with a plain text so I used request module in python to do it instead and here is the source code.
-```import requests
+```
+import requests
 
 url = "http://google.com"
 req = requests.post(url,{'username':'ttaenum','pwd':'supertae'})
