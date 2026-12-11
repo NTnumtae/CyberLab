@@ -1,7 +1,7 @@
 # NAT Lab Explanation
 This Lab applies NAT mode in vmware to perform ARP Spoofing. The reason I used NAT(Network Address Translation) mode is it is easy to understand and it allows me to have full control with the ability to access to the internet.
 ## Lab Setup
-![Lab setup topology](./nat_topology.png)
+![Lab setup topology](./images/nat_topology.jpg)
 NAT mode Setup explanation:
 1. Target machine is a window 11 with ip address `192.168.221.131` and mac address `00:0c:29:93:4B:1B`
 2. Virtual Gateway(Virtual Router)  has ip address `192.168.221.2` and mac address `00:50:56:e6:16:ae`
@@ -12,6 +12,7 @@ Target
 ![Target's network info](./images/target_info.png)
 
 `arp -a` to see arp cache.
+
 ![arp cache](./images/target_arp_cache.png)
 
 Attacker
@@ -34,7 +35,7 @@ In the target machine, open wireshark we'll see that the target recieve the fake
 
 ## Result
 In target's arp cache something changed. The mac address of router(192.168.221.2) now is the mac address of attacker!!! The attack work!!!
-![arp_poison](./images/target_arp/poison.png)
+![arp_poison](./images/target_arp_poison.png)
 
 Before going to the next step, we have to change the value of `net.ipv4.ip_forward` from 0 to 1 so the packet from target can pass through attacker machine to router.
 `sudo sysctl net.ipv4.ip_forward=1`
