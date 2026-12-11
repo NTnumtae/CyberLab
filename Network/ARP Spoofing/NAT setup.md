@@ -23,11 +23,12 @@ Attacker
 ## Perform attack
 The tools we used is Ettercap. Noted that in my kali there are some problem about this tool so I can't used the GUI mode. That's not the problem because we can use in Text mode.
 `sudo ettercap -T -q -i eth0 --mitm arp /192.168.221.2// /192.168.221.131//` is the command to make kali to continuously send fake ARP Reply to both Router and Target.
-`-T` Text mode
-`-q` tells ettercap not to show information about the packet it send so it will not overwhelm our terminal.
-`-i <interface>` tells ettercap which interface we want to perform the attack, namely, which interface our targets are.
-`--mitm <method>` which method will be used to perform a mitm attack.
-`/<target1>// /<target2>//` specify the target.
+- `-T` Text mode
+- `-q` tells ettercap not to show information about the packet it send so it will not overwhelm our terminal.
+- `-i <interface>` tells ettercap which interface we want to perform the attack, namely, which interface our targets are.
+- `--mitm <method>` which method will be used to perform a mitm attack.
+- `/<target1>// /<target2>//` specify the target.
+
 ![attack_command](./images/attack_cmd.png)
 
 In the target machine, open wireshark we'll see that the target recieve the fake ARP Reply that tells 192.168.221.2 is at 00:0c:29:af:db:be which is attacker mac address.
