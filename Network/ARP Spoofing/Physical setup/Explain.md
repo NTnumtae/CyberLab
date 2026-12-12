@@ -22,7 +22,7 @@ Setup information:
 ### Router
 To see arp cache of router we have to visit 192.168.1.1 on web browser.
 
-![router arp cache](./images/router_arp)
+![router arp cache](./images/router_arp.png)
 
 ### Attacker
 `ip a` from this command there is a `wlan0` appear, this means we are connecting to the wireless network.
@@ -47,11 +47,18 @@ In router's arp cache the mac address of target is the same as attacker's mac ad
 ![router_arp_poison](./images/router_arp_poison.png)
 
 Now we can consider mitm attack work and our kali is in the middle between target and rotuer.
-So let's visit httpbin.org and here is the packet captured by attacker using wireshark.
+So let's the target visit httpbin.org and here is the packet captured by attacker using wireshark. We'll see that we can capture what the target visit in attacker machine.
 
-![packet_snif](./images/dns_httpbin/png)
+![packet_snif](./images/dns_httpbin.png)
 
 Try again by running this python code to make a plaintext http request and post the username and password.
+```
+import requests
 
+url = "http://google.com"
+
+req = requests.post(url,json={'username':'admin','password':'admin'})
+```
+From the picture we'll see that attacker can capture username and password if that communication was not decrypted.
 ![plaintext snif](./images/sniff.png)
 
