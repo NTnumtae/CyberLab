@@ -1,4 +1,3 @@
-<<<<<<< HEAD:Network/ARP Spoofing/NAT setup/Explain.md
 # NAT Lab Explanation
 This Lab applies NAT mode in vmware to perform ARP Spoofing. The reason I used NAT(Network Address Translation) mode is it is easy to understand and it allows me to have full control with the ability to access to the internet.
 ## Lab Setup
