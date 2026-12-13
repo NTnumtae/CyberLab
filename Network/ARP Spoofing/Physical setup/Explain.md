@@ -62,3 +62,4 @@ req = requests.post(url,json={'username':'admin','password':'admin'})
 From the picture we'll see that attacker can capture username and password if that communication was not decrypted.
 ![plaintext snif](./images/sniff.png)
 
+Note: You can also set this lab in the bridge mode which the kali vm (attacker machine) will have its own mac address and ip address on LAN. But sometime the some rotuer might save kali's mac address exact same as host's mac address when doing in wireless connection. To fix this the ethernet connection on the physical wire was need.
